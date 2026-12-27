@@ -1,7 +1,24 @@
 #![no_std]
 #![no_main]
 
+#[cfg(feature = "slic-clint-backend")]
+mod e310x {
+    pub use hifive1::hal::e310x::*;
+
+    // riscv-slic 0.2 expects the pre-0.5 `CLINT::mswi()` PAC API, while
+    // e310x 0.13 uses the instance-based riscv-peripheral 0.5 API.
+    pub struct CLINT;
+
+    impl CLINT {
+        pub fn mswi() -> riscv_peripheral::aclint::mswi::MSWI<Clint> {
+            riscv_peripheral::aclint::CLINT::<Clint>::new().mswi()
+        }
+    }
+}
+
+#[cfg(not(feature = "slic-clint-backend"))]
 use hifive1::hal::e310x;
+
 use riscv_rt as _;
 
 #[rticx_riscv::app(device = e310x, dispatchers = [SW_INT0, SW_INT1])]

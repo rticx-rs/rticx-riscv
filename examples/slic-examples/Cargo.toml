@@ -13,9 +13,11 @@ rticx-riscv = { path = "../../", default-features = false, features = [
     "swtasks",
 ] }
 # rticx-riscv = { path = "../../", default-features = false, features = ["slic", "mecall-backend", "swtasks"] }
-hifive1 = { version = "0.13.0", features = ["board-redv"] }
-riscv-rt = { version = "0.13.0", features = ["single-hart"] }
-riscv = "0.12.1"
+# Pinned to the upstream 0.13 release branch until it is published to crates.io.
+hifive1 = { git = "https://github.com/riscv-rust/e310x", rev = "84a20aff8f55dd0d490992d2c972183d7624fb51", features = ["board-redv"] }
+riscv-rt = { version = "0.18.0", features = ["single-hart"] }
+riscv = "0.16.1"
+riscv-peripheral = "0.5.1"
 semihosting = { version = "0.1", features = ["stdio", "panic-handler"] }
 
 [profile.dev]
@@ -28,4 +30,3 @@ opt-level = "s"
 [features]
 slic-clint-backend = ["rticx-riscv/clint-backend"]
 slic-mecall-backend = ["rticx-riscv/mecall-backend"]
-
