@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2](https://github.com/rticx-rs/rticx-riscv/compare/rticx-riscv-v0.2.1...rticx-riscv-v0.2.2) - 2026-12-27
+
+### Fixed
+
+- *(slic-examples)* update HiFive1 e310x stack for riscv-rt 0.18
+
+### Other
+
+- install qemu-system-riscv on Ubuntu 26.04 runners
+
 ## [0.2.1](https://github.com/rticx-rs/rticx-riscv/compare/rticx-riscv-v0.2.0...rticx-riscv-v0.2.1) - 2026-08-19
 
 ### Fixed
