@@ -26,7 +26,16 @@ jobs:
         with:
           targets: riscv32imc-unknown-none-elf
       - name: Install QEMU
-        run: sudo apt-get update && sudo apt-get install -y qemu-system-misc
+        run: |
+          sudo apt-get update
+          # Ubuntu 24.04 ships qemu-system-riscv32 in qemu-system-misc, while
+          # newer releases (26.04+) split it into qemu-system-riscv.
+          if apt-cache show qemu-system-riscv >/dev/null 2>&1; then
+            sudo apt-get install -y qemu-system-riscv
+          else
+            sudo apt-get install -y qemu-system-misc
+          fi
+          qemu-system-riscv32 --version
       - name: Install espflash
         uses: taiki-e/install-action@v2
         with:
